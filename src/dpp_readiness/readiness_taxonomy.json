@@ -1,0 +1,50 @@
+{
+  "taxonomy_version": "1.0",
+  "rules": {
+    "PURPOSE_UNCLEAR": {
+      "severity": "blocker",
+      "title": "Purpose is unclear",
+      "remediation_role": "Data product owner"
+    },
+    "OWNER_MISSING": {
+      "severity": "blocker",
+      "title": "Accountable owner is missing",
+      "remediation_role": "Data product producer"
+    },
+    "BUSINESS_TERM_MISSING": {
+      "severity": "blocker",
+      "title": "Business semantics are missing",
+      "remediation_role": "Data steward"
+    },
+    "SEMANTIC_DEFINITION_CONFLICT": {
+      "severity": "blocker",
+      "title": "Governance artifact is ambiguous",
+      "remediation_role": "Business glossary owner"
+    },
+    "CLASSIFICATION_MISSING": {
+      "severity": "warning",
+      "title": "Classification is missing",
+      "remediation_role": "Data steward"
+    },
+    "CONTRACT_MISSING": {
+      "severity": "blocker",
+      "title": "Data contract is missing",
+      "remediation_role": "Data product owner"
+    },
+    "DQ_EVIDENCE_MISSING": {
+      "severity": "warning",
+      "title": "Data-quality commitments are missing",
+      "remediation_role": "Data product producer"
+    },
+    "DELIVERY_NOT_CONFIGURED": {
+      "severity": "blocker",
+      "title": "Delivery method is not configured",
+      "remediation_role": "Data product producer"
+    },
+    "SAMPLE_USAGE_MISSING": {
+      "severity": "warning",
+      "title": "Consumer usage guidance is missing",
+      "remediation_role": "Data product owner"
+    }
+  }
+}

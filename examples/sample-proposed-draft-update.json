@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "mode": "PROPOSE_PATCH",
+  "executable": false,
+  "data_product_version_id": "draft-456",
+  "changes": [
+    {
+      "finding": "PURPOSE_UNCLEAR",
+      "target": "draft.metadata.description",
+      "action": "replace",
+      "proposed_value": "<OWNER-PROVIDED PURPOSE>",
+      "owner_role": "Data product owner",
+      "approval_required": true
+    },
+    {
+      "finding": "BUSINESS_TERM_MISSING",
+      "target": "asset.business_terms",
+      "action": "add",
+      "proposed_value": ["<APPROVED TERM ID>"],
+      "owner_role": "Data steward",
+      "approval_required": true
+    }
+  ],
+  "notice": "This proposal is not an IBM API payload and cannot modify the draft."
+}

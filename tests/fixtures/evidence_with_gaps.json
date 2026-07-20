@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "retrieved_at": "2026-07-20T12:00:00+00:00",
+  "collection_status": "complete",
+  "catalog_id": "catalog-123",
+  "data_product_version_id": "draft-456",
+  "search_result": {
+    "artifact_id": "draft-456",
+    "metadata": {"name": "Daily Order Fulfilment Performance"}
+  },
+  "draft": {
+    "metadata": {
+      "name": "Daily Order Fulfilment Performance",
+      "description": "Daily order metrics."
+    },
+    "entity": {
+      "data_product_version": {
+        "state": "draft",
+        "parts_out": [
+          {"asset_id": "asset-1", "catalog_id": "catalog-123"}
+        ]
+      }
+    }
+  },
+  "contract": {
+    "apiVersion": "v3.0.2",
+    "kind": "DataContract",
+    "info": {"title": "Order fulfilment contract"}
+  },
+  "assets": [
+    {
+      "part_index": 0,
+      "part": {"asset_id": "asset-1", "catalog_id": "catalog-123"},
+      "asset_id": "asset-1",
+      "catalog_id": "catalog-123",
+      "details": {"metadata": {"name": "order_fulfilment_daily"}},
+      "semantics": {"terms": [], "classifications": []},
+      "governance_artifacts": []
+    }
+  ],
+  "api_errors": []
+}
