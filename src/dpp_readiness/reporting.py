@@ -5,6 +5,65 @@ from __future__ import annotations
 from typing import Any
 
 
+def _table_cell(value: Any) -> str:
+    return str(value).replace("|", "\\|").replace("\n", " ")
+
+
+def _glossary_lines(report: dict[str, Any]) -> list[str]:
+    glossary = report.get("business_glossary_checks") or {}
+    summary = glossary.get("summary") or {}
+    lines = [
+        "## Business Glossary checks",
+        "",
+        glossary.get("scope", "No Business Glossary check details were recorded."),
+        (
+            "Evidence source: asset semantic metadata plus canonical artifact resolution "
+            "via `POST /v3/search`."
+        ),
+        "",
+        (
+            f"Assets checked: **{summary.get('assets_checked', 0)}**; "
+            f"business terms: **{summary.get('business_terms', 0)}**; "
+            f"classifications: **{summary.get('classifications', 0)}**; "
+            f"verified: **{summary.get('verified', 0)}**; "
+            f"ambiguous: **{summary.get('ambiguous', 0)}**; "
+            f"not found: **{summary.get('not_found', 0)}**."
+        ),
+        "",
+        "| Asset | Asset ID | Artifact type | Name | Artifact ID | Canonical resolution |",
+        "|---|---|---|---|---|---|",
+    ]
+    rows = 0
+    for asset in glossary.get("assets", []):
+        asset_label = _table_cell(
+            asset.get("asset_name") or asset.get("asset_id") or "Unknown asset"
+        )
+        asset_id = _table_cell(asset.get("asset_id") or "missing")
+        assignments = asset.get("assignments") or []
+        if not assignments:
+            lines.append(
+                f"| {asset_label} | `{asset_id}` | — | No assignments found | — | not checked |"
+            )
+            rows += 1
+            continue
+        for item in assignments:
+            artifact_type = _table_cell(
+                str(item.get("type", "unknown")).replace("_", " ")
+            )
+            artifact_name = _table_cell(item.get("name") or "Unnamed")
+            artifact_id = _table_cell(item.get("id") or "missing")
+            resolution = _table_cell(item.get("canonical_resolution") or "unknown")
+            lines.append(
+                f"| {asset_label} | `{asset_id}` | {artifact_type} | {artifact_name} | "
+                f"`{artifact_id}` | {resolution} |"
+            )
+            rows += 1
+    if not rows:
+        lines.append("| No product assets found | — | — | — | — | not checked |")
+    lines.extend(["", f"_Scope note: {glossary.get('limitation', 'Not supplied')}_", ""])
+    return lines
+
+
 def render_report(report: dict[str, Any]) -> str:
     product = report["product"]
     context = report["assessment_context"]
@@ -46,6 +105,7 @@ def render_report(report: dict[str, Any]) -> str:
                 f"- `{gap.get('stage', 'unknown')}`: {gap.get('message', 'Unknown error')}"
             )
         lines.append("")
+    lines.extend(_glossary_lines(report))
     lines.extend(
         [
             "## Limitations",
@@ -92,6 +152,7 @@ def render_issue(report: dict[str, Any]) -> tuple[str, str]:
         ]
         or ["- None detected."]
     )
+    lines.extend(["", *_glossary_lines(report)])
     if report["evidence_gaps"]:
         lines.extend(["", "## Missing evidence", ""])
         lines.extend(

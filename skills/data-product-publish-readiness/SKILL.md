@@ -41,6 +41,12 @@ Separate:
 3. inferences requiring owner confirmation;
 4. missing evidence.
 
+Always include the generated `Business Glossary checks` section when presenting or
+creating a GitHub issue. It must identify the assets checked, every assigned business
+term and classification by name and ID, and whether the assignment resolved uniquely.
+Preserve the scope note: canonical resolution does not prove approval, semantic fitness,
+or compliance with an enterprise policy.
+
 Use only `READY`, `READY_WITH_CONDITIONS`, `BLOCKED`, or `INSUFFICIENT_EVIDENCE`.
 Do not invent business definitions, owners, policy requirements, glossary assignments, or API evidence.
 

@@ -40,6 +40,7 @@ flowchart TD
 | Retrieve one draft and ODCS v3 contract | Yes |
 | Retrieve asset metadata | Yes |
 | Retrieve IBM business terms and classifications | Yes |
+| List glossary evidence in every GitHub issue | Yes |
 | Controlled readiness taxonomy | Yes |
 | Markdown and JSON reports | Yes |
 | Approval-gated GitHub issue | Yes |
@@ -167,6 +168,12 @@ OpenClaw will invoke the approval-gated command. The CLI independently regenerat
 ## Readiness taxonomy
 
 The packaged taxonomy is in [`src/dpp_readiness/readiness_taxonomy.json`](src/dpp_readiness/readiness_taxonomy.json).
+
+Every generated report and GitHub issue includes a **Business Glossary checks** section.
+For each product asset it lists the assigned business terms and classifications, their
+artifact IDs, and whether each assignment resolved uniquely through IBM Global Search.
+This proves assignment and canonical resolvability; it does not assert that a term is
+approved, correct for the intended use, or sufficient for enterprise policy.
 
 It initially evaluates:
 

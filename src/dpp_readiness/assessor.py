@@ -49,6 +49,79 @@ def _first_nonempty(value: dict[str, Any], paths: list[tuple[str, ...]]) -> Any:
     return None
 
 
+def _glossary_checks(assets: list[dict[str, Any]]) -> dict[str, Any]:
+    checked_assets: list[dict[str, Any]] = []
+    totals = {
+        "assets_checked": len(assets),
+        "business_terms": 0,
+        "classifications": 0,
+        "verified": 0,
+        "ambiguous": 0,
+        "not_found": 0,
+    }
+
+    for asset in assets:
+        details = asset.get("details") or {}
+        asset_name = _first_nonempty(
+            details,
+            [("metadata", "name"), ("entity", "assets", "name")],
+        )
+        resolved = {
+            (item.get("type"), item.get("id")): item
+            for item in asset.get("governance_artifacts", [])
+        }
+        assignments: list[dict[str, Any]] = []
+        semantics = asset.get("semantics", {})
+        for artifact_type, collection, total_key in (
+            ("business_term", semantics.get("terms", []), "business_terms"),
+            ("classification", semantics.get("classifications", []), "classifications"),
+        ):
+            for artifact in collection:
+                totals[total_key] += 1
+                resolution = resolved.get((artifact_type, artifact.get("id")), {})
+                matches = resolution.get("matches") or []
+                if not resolution:
+                    status = "not_found"
+                elif not resolution.get("ambiguous"):
+                    status = "verified"
+                elif matches:
+                    status = "ambiguous"
+                else:
+                    status = "not_found"
+                totals[status] += 1
+                assignments.append(
+                    {
+                        "type": artifact_type,
+                        "name": artifact.get("name"),
+                        "id": artifact.get("id"),
+                        "canonical_resolution": status,
+                        "match_count": len(matches),
+                    }
+                )
+        checked_assets.append(
+            {
+                "asset_id": asset.get("asset_id"),
+                "asset_name": asset_name,
+                "catalog_id": asset.get("catalog_id"),
+                "assignments": assignments,
+            }
+        )
+
+    return {
+        "scope": (
+            "Assigned IBM business terms and classifications were read from each product "
+            "asset and resolved against IBM Global Search by exact name and artifact ID."
+        ),
+        "limitation": (
+            "This verifies assignment and canonical resolvability only; it does not confirm "
+            "that a term is approved, semantically correct for the use case, or required by "
+            "enterprise policy."
+        ),
+        "summary": totals,
+        "assets": checked_assets,
+    }
+
+
 def assess_evidence(
     evidence: dict[str, Any],
     context: dict[str, str],
@@ -208,6 +281,7 @@ def assess_evidence(
             "state": dpv.get("state", "draft"),
         },
         "assessment_context": context,
+        "business_glossary_checks": _glossary_checks(assets),
         "findings": findings,
         "evidence_gaps": evidence.get("api_errors", []),
         "limitations": [
